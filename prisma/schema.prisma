@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              Int           @id @default(autoincrement())
+  phoneNormalized String        @unique @map("phone_normalized")
+  createdAt       DateTime      @default(now()) @map("created_at")
+  lastLoginAt     DateTime?     @map("last_login_at")
+  claims          RewardClaim[]
+
+  @@map("users")
+}
+
+model RewardPool {
+  id          Int           @id @default(autoincrement())
+  keyword     String        @unique
+  tags        Json?
+  imageUrl    String        @map("image_url")
+  imageStatus String        @map("image_status")
+  claims      RewardClaim[]
+
+  @@map("rewards_pool")
+}
+
+model Supplier {
+  id               Int      @id @default(autoincrement())
+  name             String
+  tags             Json
+  moqPrice         String   @map("moq_price")
+  shippingRegion   String   @map("shipping_region")
+  settlementMethod String   @map("settlement_method")
+  websiteLink      String?  @map("website_link")
+  contactPhone     String?  @map("contact_phone")
+  trustGrade       String   @map("trust_grade")
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  @@map("suppliers")
+}
+
+model RewardClaim {
+  id            Int       @id @default(autoincrement())
+  userId        Int       @map("user_id")
+  rewardPoolId  Int       @map("reward_pool_id")
+  suppliersShown Json     @map("suppliers_shown")
+  claimedAt     DateTime  @default(now()) @map("claimed_at")
+  shareToken    String?   @unique @map("share_token")
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rewardPool    RewardPool @relation(fields: [rewardPoolId], references: [id], onDelete: Restrict)
+
+  @@index([userId, claimedAt])
+  @@map("reward_claims")
+}
+
+model WhitelistPhone {
+  id              Int      @id @default(autoincrement())
+  phoneNormalized String   @unique @map("phone_normalized")
+  label           String?
+  isActive        Boolean  @default(true) @map("is_active")
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  @@index([phoneNormalized, isActive])
+  @@map("whitelist_phones")
+}

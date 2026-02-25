@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-a: #fde68a;
+  --bg-b: #d8b4fe;
+  --bg-c: #bfdbfe;
+  --ink: #0f0f10;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 16%, rgba(255, 255, 255, 0.85), transparent 36%),
+    radial-gradient(circle at 82% 20%, rgba(255, 255, 255, 0.7), transparent 42%),
+    radial-gradient(circle at 30% 80%, rgba(255, 255, 255, 0.45), transparent 38%),
+    linear-gradient(135deg, var(--bg-a), var(--bg-b) 54%, var(--bg-c));
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.floating-shape {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.42);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(8px);
+}
+
+.fancy-card {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.72)),
+    radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.9), transparent 45%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
